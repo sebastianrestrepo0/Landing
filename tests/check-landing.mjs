@@ -1,10 +1,12 @@
 import { readFileSync, existsSync } from "node:fs";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 
-const index = read("index.html");
+const page = read("index.html");
+const index = read("app.jsx").replaceAll("\r\n", "\n"); // fuente de la página
 const styles = read("styles.css");
 const careersPath = new URL("trabaja-con-nosotros.html", root);
 const careers = existsSync(careersPath) ? read("trabaja-con-nosotros.html") : "";
@@ -26,10 +28,36 @@ function assertOrder(source, items, label) {
   }
 }
 
-// ——— HTML shell ———
-assertIncludes(index, '<html lang="es">', "Spanish lang attribute");
-assertIncludes(index, "FLAG Soluciones | Proyectos, consultoría y soporte SAP", "SEO title");
-assertIncludes(index, "implementaciones, migraciones, upgrade, rollout y optimizaciones", "SEO meta description");
+// ——— Página armada: lo que leen Google y las IA sin ejecutar JavaScript ———
+const sha = createHash("sha256").update(index).digest("hex");
+assertIncludes(read("app.js"), sha, "app.js al día con app.jsx (correr: node build.mjs)");
+assertIncludes(page, '<html lang="es">', "Spanish lang attribute");
+const title = page.match(/<title>(.*?)<\/title>/)[1], description = page.match(/name="description" content="([^"]+)"/)[1];
+assert.ok(/SAP/.test(title) && /Colombia/.test(title) && title.length <= 70, "SEO title");
+assert.ok(description.length >= 120 && description.length <= 160, `SEO meta description: ${description.length}`);
+const site = page.match(/rel="canonical" href="([^"]+)"/)[1];
+assertIncludes(read("robots.txt"), `Sitemap: ${site}sitemap.xml`, "robots sitemap");
+assertIncludes(read("sitemap.xml"), `<loc>${site}</loc>`, "sitemap home");
+assertIncludes(careers, `rel="canonical" href="${site}trabaja-con-nosotros.html"`, "careers canonical");
+assert.ok(existsSync(new URL("assets/og-flag.png", root)), "share image");
+assert.equal(page.match(/<h1/g)?.length, 1, "one h1 in the served HTML");
+const schema = JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
+const faq = schema.find(n => n["@type"] === "FAQPage").mainEntity;
+assert.ok(faq.length >= 5, "FAQ schema");
+for (const q of faq) {
+  assertIncludes(page, `<summary>${q.name}<`, `visible question ${q.name}`);
+  assertIncludes(page, `<p>${q.acceptedAnswer.text}</p>`, `visible answer ${q.name}`);
+}
+for (const m of page.matchAll(/href="#([\w-]+)"/g)) assertIncludes(page, `id="${m[1]}"`, `anchor #${m[1]}`);
+assertNotIncludes(page, "unpkg.com", "third-party scripts");
+
+// ——— Medición: nada sale sin permiso ni lleva datos personales ———
+const analytics = read("analytics.js");
+assertIncludes(analytics, 'if (choice !== "si") return;', "consent gate");
+assertIncludes(analytics, 'if (choice === "si") load();', "Analytics loads only after consent");
+assertNotIncludes(page, "googletagmanager", "Analytics tag outside consent");
+for (const [, body] of index.matchAll(/track\("[a-z_]+", \{([^}]*)\}/g))
+  assert.ok(!/nombre|empresa|correo:|celular|mensaje|cargo/.test(body), `personal data in event: ${body}`);
 
 // ——— Component order ———
 assertOrder(index, [
@@ -43,6 +71,7 @@ assertOrder(index, [
   "<Products",
   "<ClientsV2",
   "<Nosotros",
+  "<Faq",
   "<CtaAndContact",
   "<Footer",
 ], "Main component order");
@@ -56,11 +85,12 @@ assertOrder(index, [
 ], "Solution order");
 
 // ——— Proyectos primero ———
-assertOrder(index, ['t:"Implementaciones"', 't:"Migraciones"', 't:"Upgrade"', 't:"Rollout"', 't:"Optimizaciones"'], "Project types");
+assertOrder(index, ['<h3>Implementaciones</h3>', '<h3>Migraciones</h3>', 'PROJECTS.map'], "Main project types");
+assertOrder(index, ['t:"Upgrade"', 't:"Rollout"', 't:"Optimizaciones"'], "Other project types");
 assertOrder(index, ['t:"Proyectos y consultoría SAP"', 't:"Seguridad SAP y Control de Accesos"', 't:"Soporte SAP nivel I y II"', 't:"Fábrica de Soluciones SAP"'], "Service order");
 assertIncludes(index, 'const nav = [["Proyectos","proyectos"]', "projects first in nav");
 assertNotIncludes(index, "RPA", "RPA (se habla de automatización)");
-assert.ok(!/\b(tu|tus|te|contigo)\b/i.test(index.slice(index.indexOf("const { useState"))), "La landing trata de usted");
+assert.ok(!/\b(tu|tus|te|contigo)\b/i.test(index), "La landing trata de usted");
 
 // ——— Solution data check (label: format, impl/supp arrays) ———
 for (const solution of [
@@ -93,9 +123,9 @@ assertNotIncludes(index, "Y muchos más", "secondary client hierarchy");
 
 // ——— Clients section ———
 assertIncludes(index, "Empresas que han confiado en FLAG", "clients section title");
-assertIncludes(index, "clients-marquee", "client marquee wrapper");
-assertIncludes(index, "clients-row", "client marquee rows");
-assertIncludes(index, "cl2-card", "client cards");
+const clientLogos = [...index.slice(index.indexOf("const CLIENTS_ALL"), index.indexOf("function ClientsV2")).matchAll(/\["[^"]+","([a-z]+)"\]/g)].map(m => m[1]);
+assert.equal(clientLogos.length, 24, "every client is listed with a logo");
+for (const f of clientLogos) assert.ok(existsSync(new URL(`../assets/client-${f}.png`, import.meta.url)), `missing logo: ${f}`);
 
 // ——— GROW with IA ———
 const growStart = index.indexOf('label:"GROW with SAP"');
@@ -149,12 +179,10 @@ for (const cssToken of [
   ".hv-float",
   ".modal-overlay",
   ".modal-box",
-  ".clients-marquee",
-  ".clients-row",
-  ".cl2-card",
+  ".cl-wall",
   ".testi-card",
   ".cta-final",
-  ".acc-card",
+  ".prod-panel",
   ".hero-visual",
 ]) {
   assertIncludes(styles, cssToken, `CSS token ${cssToken}`);

@@ -1,0 +1,12 @@
+# Para el servidor de flagsoluciones.com el día que la landing reemplace al WordPress.
+# Pasa a la página nueva lo que Google ya conoce de cada dirección vieja. Pegar en el .htaccess de la raíz.
+# Conservar /wp-content/uploads/: ahí viven los PDF legales que enlaza el pie de página.
+RewriteEngine On
+RewriteRule ^(proyectos-sap|consultoria-sap)/?$ /#proyectos [R=301,L,NE]
+RewriteRule ^(soluciones-de-negocio-2|analitica-sap)/?$ /#soluciones [R=301,L,NE]
+RewriteRule ^(soporte-sap|mesa-de-ayuda-sap|soporte-funcional-sap|sap-basis-netweaver|run-sap-solution-manager|recursos-administrados-consultoria-sap|fabrica-de-desarrollo-sap|seguridad-sap|diagnostico-de-seguridad-sap|gestion-de-hallazgos|diagnostico-funcional|servicios-actividades-sap-medellin)/?$ /#servicios [R=301,L,NE]
+RewriteRule ^(aceleradores-digitales|maestro-materiales-sap|autogestion-roles-y-perfiles-sap-sod|conciliaciones-sap-erp|auditoria-analitica|mai-chatbot-sap-flag|chatbot-2|automatizacion-robotica-procesos|sap-automatizacion-procesos-negocio)/?$ /#productos [R=301,L,NE]
+RewriteRule ^clientes-testimonios/?$ /#clientes [R=301,L,NE]
+RewriteRule ^(compania-soluciones-sap-medellin|certificaciones-cmmi-iso)/?$ /#nosotros [R=301,L,NE]
+RewriteRule ^(contacto|pqrsf-2)/?$ /#contacto [R=301,L,NE]
+RewriteRule ^(trabaje-con-nosotros|vacante-gerente-comercial)/?$ /trabaja-con-nosotros.html [R=301,L]
