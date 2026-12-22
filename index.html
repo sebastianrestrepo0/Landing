@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FLAG Soluciones | Partner SAP para implementación, evolución y soporte</title>
-  <meta name="description" content="FLAG Soluciones acompaña a empresas en la implementación, evolución y soporte de soluciones SAP como GROW, RISE, BTP, Analítica y Seguridad SAP." />
+  <title>FLAG Soluciones | Proyectos, consultoría y soporte SAP</title>
+  <meta name="description" content="Proyectos y consultoría SAP: implementaciones, migraciones, upgrade, rollout y optimizaciones. También soporte, seguridad, fábrica y analítica SAP." />
   <meta name="theme-color" content="#1e22aa" />
-  <meta property="og:title" content="FLAG Soluciones | Partner SAP para implementación, evolución y soporte" />
-  <meta property="og:description" content="Implementamos, optimizamos y soportamos soluciones SAP modernas con más de 30 años de experiencia." />
+  <meta property="og:title" content="FLAG Soluciones | Proyectos, consultoría y soporte SAP" />
+  <meta property="og:description" content="Implementamos, optimizamos y potencializamos su sistema SAP para convertir tecnología en ventaja competitiva." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/flag-logo.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -16,14 +16,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261222" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
   <div id="root"></div>
 
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
 
   <script type="text/babel">
@@ -114,7 +114,7 @@
       const [scrolled, setScrolled] = useState(false);
       const [active, setActive] = useState("inicio");
       useEffect(() => {
-        const sections = ["inicio","soluciones","servicios","productos","clientes","nosotros","contacto"];
+        const sections = ["inicio","proyectos","soluciones","servicios","productos","clientes","nosotros","contacto"];
         const fn = () => {
           setScrolled(window.scrollY > 20);
           const cur = sections.find(id => {
@@ -128,7 +128,7 @@
         window.addEventListener("scroll", fn, { passive: true });
         return () => window.removeEventListener("scroll", fn);
       }, []);
-      const nav = [["Soluciones","soluciones"],["Servicios","servicios"],["Productos","productos"],["Clientes","clientes"],["Nosotros","nosotros"],["Contacto","contacto"]];
+      const nav = [["Proyectos","proyectos"],["Soluciones","soluciones"],["Servicios","servicios"],["Productos","productos"],["Clientes","clientes"],["Nosotros","nosotros"],["Contacto","contacto"]];
       return (
         <header className={"header " + (scrolled ? "scrolled" : "")}>
           <div className="wrap hdr">
@@ -149,19 +149,19 @@
 
     // ======== MOBILE MENU ========
     function MobileMenu({ open, onClose }) {
-      const nav = ["Soluciones","Servicios","Productos","Clientes","Nosotros","Contacto"];
+      const nav = ["Proyectos","Soluciones","Servicios","Productos","Clientes","Nosotros","Contacto"];
       return (
         <React.Fragment>
           <div className={"mmenu-backdrop " + (open ? "open" : "")} onClick={onClose}></div>
           <div className={"mmenu " + (open ? "open" : "")}>
             <div className="mmenu-head">
               <img src="assets/flag-logo.png" alt="Flag Soluciones"/>
-              <button onClick={onClose} style={{color:"#fff"}}><I.close style={{width:20,height:20}}/></button>
+              <button onClick={onClose} aria-label="Cerrar menú" style={{color:"#fff"}}><I.close style={{width:20,height:20}}/></button>
             </div>
             <nav>{nav.map(n => <a key={n} href={"#"+n.toLowerCase()} onClick={onClose}>{n}</a>)}</nav>
             <div className="mmenu-cta">
               <a href="#contacto" className="btn btn-primary" style={{justifyContent:"center"}} onClick={e=>{e.preventDefault();onClose();window.openContactModal&&window.openContactModal()}}>Solicitar asesoría SAP</a>
-              <a href="#soluciones" className="btn btn-outline-light" style={{justifyContent:"center"}} onClick={onClose}>Conocer soluciones</a>
+              <a href="#proyectos" className="btn btn-outline-light" style={{justifyContent:"center"}} onClick={onClose}>Ver proyectos SAP</a>
             </div>
           </div>
         </React.Fragment>
@@ -182,17 +182,17 @@
               <div className={"hero-copy " + (live ? "hero-animated" : "")}>
                 <div className="hero-badge"><span className="hero-badge-dot"></span>SAP Silver Partner · Colombia y Paraguay</div>
                 <h1>Evolucione su ecosistema SAP con un <span className="gradient-text">partner experto</span></h1>
-                <p className="hero-sub">Implementamos, optimizamos y soportamos soluciones SAP para empresas que buscan modernizar sus procesos, integrar nuevas capacidades digitales y tomar mejores decisiones con datos confiables.</p>
+                <p className="hero-sub">Implementamos, migramos y optimizamos su sistema SAP con un solo equipo, del diseño a la salida en vivo. Después seguimos a su lado con el soporte de la operación.</p>
                 <div className="hero-cta">
                   <button className="btn btn-primary" onClick={() => window.openContactModal && window.openContactModal()}>
                     Solicitar asesoría SAP <I.arrow style={{width:14,height:14}} className="arr"/>
                   </button>
-                  <a href="#soluciones" className="btn btn-secondary">Conocer soluciones</a>
+                  <a href="#proyectos" className="btn btn-secondary">Ver proyectos SAP</a>
                 </div>
                 <div className="hero-trust">
                   <span className="trust-chip"><I.star style={{width:14,height:14}}/> Más de 30 años de experiencia</span>
                   <span className="trust-chip"><I.map style={{width:14,height:14}}/> Colombia y Paraguay</span>
-                  <span className="trust-chip"><I.clock style={{width:14,height:14}}/> Implementación · Soporte · Mejoras</span>
+                  <span className="trust-chip"><I.clock style={{width:14,height:14}}/> Proyectos · Migraciones · Soporte</span>
                 </div>
               </div>
 
@@ -237,10 +237,10 @@
                 </div>
 
                 <div className="hv-float f1">
-                  <div className="hv-float-ico blue"><I.cloud style={{width:16,height:16}}/></div>
+                  <div className="hv-float-ico blue"><I.bolt style={{width:16,height:16}}/></div>
                   <div>
-                    <div className="hv-float-t">RISE with SAP</div>
-                    <div className="hv-float-s">Transformación integral</div>
+                    <div className="hv-float-t">Proyectos SAP</div>
+                    <div className="hv-float-s">Con un solo equipo</div>
                   </div>
                 </div>
 
@@ -286,6 +286,39 @@
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+      );
+    }
+
+    // ======== PROYECTOS ========
+    const PROJECTS = [
+      { t:"Implementaciones", d:"Proyectos SAP nuevos, con metodología por fases y roadmap definido." },
+      { t:"Migraciones",      d:"El paso de su sistema SAP actual a SAP S/4HANA, con pruebas y plan de cutover." },
+      { t:"Upgrade",          d:"Actualización de versión de su sistema SAP." },
+      { t:"Rollout",          d:"Extensión de su modelo SAP a nuevas sedes, sociedades o países." },
+      { t:"Optimizaciones",   d:"Ajustes sobre lo que ya tiene en SAP para aprovecharlo mejor." },
+    ];
+
+    function Projects() {
+      return (
+        <section id="proyectos" className="section proj">
+          <div className="wrap proj-wrap">
+            <div className="reveal">
+              <div className="eyebrow"><span className="eyebrow-dot"></span>Proyectos y consultoría SAP</div>
+              <h2>Del diseño a la salida en vivo, con un solo equipo</h2>
+              <p className="proj-lead">Implementamos, optimizamos y potencializamos su sistema SAP para convertir tecnología en ventaja competitiva.</p>
+              <ul className="proj-team">
+                <li><I.check/> <span><b>Consultores senior</b> para configuraciones, pruebas y especificaciones.</span></li>
+                <li><I.check/> <span><b>Acompañamiento a la salida en vivo</b>, con soporte a productivo y formación a usuarios finales y líderes funcionales.</span></li>
+              </ul>
+              <button className="btn btn-primary" onClick={() => window.openContactModal && window.openContactModal("Proyectos y consultoría SAP")}>
+                Hablar de mi proyecto <I.arrow style={{width:14,height:14}} className="arr"/>
+              </button>
+            </div>
+            <ul className="proj-list reveal">
+              {PROJECTS.map(p => <li key={p.t}><h3>{p.t}</h3><p>{p.d}</p></li>)}
+            </ul>
           </div>
         </section>
       );
@@ -364,7 +397,7 @@
                 Soluciones SAP para modernizar, integrar y escalar su operación
               </h2>
               <p style={{fontSize:17,color:"var(--slate)",lineHeight:1.55,maxWidth:640,margin:"0 auto"}}>
-                Acompañamos la implementación y soporte de soluciones SAP cloud, plataformas de integración, gestión humana y analítica empresarial.
+                Acompañamos la implementación y soporte de soluciones SAP cloud, plataformas de integración y analítica empresarial.
               </p>
             </div>
             <div className="sol-accordion reveal" style={{transitionDelay:".1s"}}>
@@ -429,50 +462,51 @@
 
     // ======== SERVICES ========
     const SERVICE_LINES = [
-      { ico:<I.map style={{width:18,height:18}}/>, t:"Asesoría Estratégica", d:"Evaluamos tu estado actual para diseñar la hoja de ruta hacia la digitalización de tu negocio." },
-      { ico:<I.cpu style={{width:18,height:18}}/>, t:"Implementación Precisa", d:"Desplegamos e integramos tus sistemas asegurando la continuidad de la operación." },
-      { ico:<I.grow style={{width:18,height:18}}/>, t:"Optimización Continua", d:"Evaluamos tus sistemas activos para corregir ineficiencias y maximizar el rendimiento." },
+      { ico:<I.map style={{width:18,height:18}}/>, t:"Asesoría Estratégica", d:"Evaluamos su estado actual para diseñar la hoja de ruta hacia la digitalización de su negocio." },
+      { ico:<I.cpu style={{width:18,height:18}}/>, t:"Implementación Precisa", d:"Desplegamos e integramos sus sistemas asegurando la continuidad de la operación." },
+      { ico:<I.grow style={{width:18,height:18}}/>, t:"Optimización Continua", d:"Evaluamos sus sistemas activos para corregir ineficiencias y maximizar el rendimiento." },
       { ico:<I.clock style={{width:18,height:18}}/>, t:"Soporte Especializado", d:"Garantizamos soporte técnico continuo y resolución de incidentes." },
     ];
 
     const SVCS = [
-      { ico:<I.bolt style={{width:22,height:22}}/>, cls:"svc-ico-1", t:"Implementación de Proyectos SAP",
-        d:"Acompañamos a tu empresa en el despliegue de soluciones SAP utilizando un enfoque integral que garantiza el éxito del proyecto de principio a fin.",
-        pts:[["Metodología Probada","Aplicamos marcos de trabajo estándar (como SAP Activate) para asegurar entregas en tiempos óptimos, mitigando riesgos técnicos y operativos."],
-             ["Gestión del Cambio","Preparamos, capacitamos y acompañamos a tu equipo humano para acelerar la adopción de la nueva plataforma y reducir la resistencia."],
-             ["Generación de Valor","Diseñamos la solución enfocados en tus objetivos de negocio, asegurando un retorno de inversión (ROI) claro y procesos más eficientes."]],
+      { ico:<I.bolt style={{width:22,height:22}}/>, cls:"svc-ico-1", t:"Proyectos y consultoría SAP",
+        d:"Implementaciones, migraciones, upgrade, rollout y optimizaciones, con un solo equipo del diseño a la salida en vivo.",
+        pts:[["Metodología por fases","Trabajamos con marcos estándar como SAP Activate y un roadmap definido, para mitigar riesgos técnicos y operativos."],
+             ["Gestión del cambio","Preparamos, capacitamos y acompañamos a su equipo para acelerar la adopción de la nueva plataforma."],
+             ["Enfoque en el negocio","Diseñamos la solución a partir de sus objetivos y de los procesos que necesita mejorar."]],
         tag:"Proyectos" },
-      { ico:<I.clock style={{width:22,height:22}}/>, cls:"svc-ico-2", t:"Soporte Funcional SAP",
-        d:"Protegemos la continuidad de tu negocio mediante un equipo especializado encargado de la atención ágil de requerimientos del día a día de tu ecosistema SAP.",
-        pts:[["Gestión de Incidentes","Resolución oportuna de fallas y errores operativos para mitigar impactos en la operación diaria."],
-             ["Atención de Dudas","Acompañamiento a usuarios clave y finales en el uso correcto de las transacciones del sistema."],
-             ["Requerimientos Diarios","Ajustes funcionales menores, parametrizaciones y mejoras continuas según las necesidades del negocio."]],
-        tag:"Operación" },
-      { ico:<I.grow style={{width:22,height:22}}/>, cls:"svc-ico-3", t:"Mejoras y Evolución SAP",
-        d:"Tu empresa cambia, tus sistemas también deben hacerlo. Maximizamos el rendimiento de tu inversión actual identificando y ejecutando optimizaciones continuas sobre tu ecosistema SAP existente.",
-        pts:[["Oportunidades de Mejora","Auditamos tus flujos de trabajo actuales para eliminar cuellos de botella y procesos redundantes."],
-             ["Nuevas Funcionalidades","Activamos y configuramos capacidades nativas de SAP que tu negocio necesita para sus nuevos retos."],
-             ["Optimización Continua","Adaptamos el sistema a cambios regulatorios, nuevos modelos de ingresos o reestructuraciones operativas."]],
-        tag:"Evolución" },
-      { ico:<I.cpu style={{width:22,height:22}}/>, cls:"svc-ico-4", t:"Fábrica de Soluciones SAP",
-        d:"Construimos las soluciones que tu negocio necesita para diferenciarse. Diseñamos y desarrollamos extensiones o adaptaciones SAP a la medida, asegurando código limpio y arquitecturas escalables.",
-        pts:[["Soluciones a la Medida","Desarrollamos reportes específicos, integraciones (APIs) y aplicaciones personalizadas (ej. SAP Fiori o desarrollos en ABAP / BTP) según tus requerimientos de negocio."],
-             ["Metodologías Ágiles","Entregamos valor en tiempos cortos y de forma incremental, permitiéndote probar avances rápidamente y ajustar el rumbo sin retrasos."],
-             ["Gobierno de Calidad","Aplicamos estrictas pruebas de control, documentación técnica y mejores prácticas para garantizar que los desarrollos no afecten la estabilidad de tu sistema estándar."]],
-        tag:"Desarrollo" },
       { ico:<I.shield style={{width:22,height:22}}/>, cls:"svc-ico-5", t:"Seguridad SAP y Control de Accesos",
-        d:"Protegemos el activo más valioso de tu empresa: sus datos. Evaluamos, diseñamos y optimizamos la matriz de accesos de tu ERP para garantizar un entorno seguro, controlado y listo para superar cualquier auditoría.",
+        d:"Protegemos el activo más valioso de su empresa: los datos. Evaluamos, diseñamos y optimizamos la matriz de accesos de su ERP para garantizar un entorno seguro, controlado y listo para superar cualquier auditoría.",
         pts:[["Roles y Autorizaciones","Diseñamos perfiles de usuario precisos (quién puede ver, editar o aprobar), asegurando que cada colaborador tenga acceso estrictamente a lo que necesita para su función."],
              ["Segregación de Funciones (SoD)","Identificamos y corregimos conflictos de funciones (por ejemplo, que la misma persona que crea un proveedor no sea la que aprueba el pago), mitigando riesgos de fraude interno."],
-             ["Cumplimiento Normativo","Alineamos tu sistema con estándares internacionales y locales, preparando diagnósticos continuos para asegurar reportes limpios ante auditorías internas y externas."],
-             ["Remediar","Solucionamos los hallazgos identificados antes posibles auditoria, diagnósticos de seguridad o por mejoramiento continuo."]],
+             ["Cumplimiento Normativo","Alineamos su sistema con estándares internacionales y locales, preparando diagnósticos continuos para asegurar reportes limpios ante auditorías internas y externas."],
+             ["Remediación","Solucionamos los hallazgos de auditorías, diagnósticos de seguridad o procesos de mejoramiento continuo."]],
         tag:"Seguridad" },
+      { ico:<I.clock style={{width:22,height:22}}/>, cls:"svc-ico-2", t:"Soporte SAP nivel I y II",
+        d:"Mesa de ayuda, soporte funcional y Basis. Cada caso SAP tiene un punto de entrada y una ruta clara.",
+        pts:[["Mesa de Ayuda, nivel I","Atiende y resuelve incidentes y requerimientos."],
+             ["Soporte Funcional, nivel II","Consultores senior para configuraciones, pruebas y especificaciones."],
+             ["Centro de Competencias","Recibe el escalamiento cuando el caso lo requiere."],
+             ["Marco de servicio","Metodología ITIL y acuerdos de nivel de servicio."]],
+        tag:"Operación" },
+      { ico:<I.cpu style={{width:22,height:22}}/>, cls:"svc-ico-4", t:"Fábrica de Soluciones SAP",
+        d:"Construimos las soluciones que su negocio necesita para diferenciarse. Diseñamos y desarrollamos extensiones o adaptaciones SAP a la medida, asegurando código limpio y arquitecturas escalables.",
+        pts:[["Soluciones a la Medida","Desarrollamos reportes específicos, integraciones (APIs) y aplicaciones personalizadas (ej. SAP Fiori o desarrollos en ABAP / BTP) según sus requerimientos de negocio."],
+             ["Metodologías Ágiles","Entregamos valor en tiempos cortos y de forma incremental, para que pueda probar avances rápidamente y ajustar el rumbo sin retrasos."],
+             ["Gobierno de Calidad","Aplicamos estrictas pruebas de control, documentación técnica y mejores prácticas para garantizar que los desarrollos no afecten la estabilidad de su sistema estándar."]],
+        tag:"Desarrollo" },
       { ico:<I.chart style={{width:22,height:22}}/>, cls:"svc-ico-6", t:"Analítica y Datos SAP",
-        d:"Transforma el flujo de información de tu empresa en una herramienta de predicción y control. Diseñamos arquitecturas de datos y tableros interactivos para que tu equipo tome decisiones con total certeza de forma ágil.",
-        pts:[["Modelado de Datos","Estructuramos y limpiamos las fuentes de información de tu ERP, creando bases sólidas, unificadas y sin silos entre departamentos."],
-             ["Reportes Centralizados","Automatizamos la extracción de indicadores para que dejes de gastar tiempo armando hojas de cálculo manuales al cierre de mes."],
+        d:"Transforme el flujo de información de su empresa en una herramienta de predicción y control. Diseñamos arquitecturas de datos y tableros interactivos para que su equipo tome decisiones con total certeza de forma ágil.",
+        pts:[["Modelado de Datos","Estructuramos y limpiamos las fuentes de información de su ERP, creando bases sólidas, unificadas y sin silos entre departamentos."],
+             ["Reportes Centralizados","Automatizamos la extracción de indicadores para que deje de gastar tiempo armando hojas de cálculo manuales al cierre de mes."],
              ["Dashboards Interactivos","Desarrollamos tableros visuales en tiempo real (usando herramientas como SAP Analytics Cloud, Power BI, etc.) adaptados a los KPI críticos de cada dirección."]],
         tag:"Datos" },
+      { ico:<I.grow style={{width:22,height:22}}/>, cls:"svc-ico-3", t:"Mejoras y Evolución SAP",
+        d:"Su empresa cambia y sus sistemas también deben hacerlo. Maximizamos el rendimiento de su inversión actual identificando y ejecutando optimizaciones continuas sobre su ecosistema SAP existente.",
+        pts:[["Oportunidades de Mejora","Auditamos sus flujos de trabajo actuales para eliminar cuellos de botella y procesos redundantes."],
+             ["Nuevas Funcionalidades","Activamos y configuramos capacidades nativas de SAP que su negocio necesita para sus nuevos retos."],
+             ["Optimización Continua","Adaptamos el sistema a cambios regulatorios, nuevos modelos de ingresos o reestructuraciones operativas."]],
+        tag:"Evolución" },
     ];
 
     function Services() {
@@ -481,8 +515,8 @@
           <div className="wrap">
             <div className="reveal" style={{textAlign:"center",maxWidth:680,margin:"0 auto"}}>
               <div className="eyebrow"><span className="eyebrow-dot"></span>Servicios</div>
-              <h2 style={{fontSize:"clamp(26px,3vw,40px)",marginTop:16,color:"var(--navy)"}}>Servicios que acompañan cada etapa de su ecosistema SAP</h2>
-              <p style={{fontSize:16,color:"var(--slate)",marginTop:12,lineHeight:1.55}}>Desde la implementación inicial hasta el soporte funcional, la seguridad, las mejoras y la evolución continua.</p>
+              <h2 style={{fontSize:"clamp(26px,3vw,40px)",marginTop:16,color:"var(--navy)"}}>Servicios para cada etapa de su ecosistema SAP</h2>
+              <p style={{fontSize:16,color:"var(--slate)",marginTop:12,lineHeight:1.55}}>Proyectos y consultoría, seguridad, soporte, fábrica y analítica SAP.</p>
             </div>
             <div className="svc-lines reveal">
               {SERVICE_LINES.map(l => (
@@ -516,35 +550,46 @@
     }
 
     // ======== METHODOLOGY ========
-    const STEPS = [
-      { n:1, t:"Diagnóstico",         d:"Entendemos su situación actual, necesidades y oportunidades de mejora." },
-      { n:2, t:"Diseño de solución",  d:"Definimos la arquitectura, alcance y plan de valor para su proyecto SAP." },
-      { n:3, t:"Implementación",      d:"Configuramos, desarrollamos e integramos la solución con metodología probada." },
-      { n:4, t:"Soporte y operación", d:"Acompañamos la operación diaria con soporte funcional y mesa de ayuda." },
-      { n:5, t:"Optimización",        d:"Evolucionamos continuamente su ecosistema SAP hacia mayor eficiencia." },
+    const PHASES = [
+      { n:1, t:"Evaluación y planeación del roadmap", steps:[
+        ["Preparación",       "Alcance, plan, roles y kick off."],
+        ["Exploración",       "Modelo de negocio, mandantes y licencias."]] },
+      { n:2, t:"Implementación del roadmap", steps:[
+        ["Realización",       "Parametrización, pruebas y roles."],
+        ["Despliegue",        "Plan de cutover y capacitación."],
+        ["Go Live y soporte", "Salida en vivo y soporte a productivo."]] },
     ];
+    const STEPS = PHASES.flatMap(p => p.steps);
 
     function Methodology() {
       return (
         <section className="section method">
           <div className="wrap">
             <div className="reveal" style={{textAlign:"center",maxWidth:640,margin:"0 auto 0"}}>
-              <div className="eyebrow"><span className="eyebrow-dot"></span>Cómo trabajamos</div>
-              <h2 style={{fontSize:"clamp(24px,2.8vw,38px)",marginTop:16}}>Un modelo de acompañamiento de extremo a extremo</h2>
+              <div className="eyebrow"><span className="eyebrow-dot"></span>Cómo llevamos un proyecto</div>
+              <h2 style={{fontSize:"clamp(24px,2.8vw,38px)",marginTop:16}}>Dos fases, cinco etapas y un roadmap definido</h2>
             </div>
             <div className="method-track">
               <div className="method-line"></div>
               <div className="method-grid">
-                {STEPS.map((s,i) => (
-                  <div key={s.n} className="method-step reveal" style={{transitionDelay:(i*.08)+"s"}}>
-                    <div className="method-node">
-                      <div className="method-node-inner">{s.n}</div>
-                    </div>
-                    <div className="method-step-body">
-                      <h4>{s.t}</h4>
-                      <p>{s.d}</p>
-                    </div>
-                  </div>
+                {PHASES.map(p => (
+                  <React.Fragment key={p.n}>
+                    <div className={"method-phase p"+p.n}><b>Fase {p.n}</b> {p.t}</div>
+                    {p.steps.map(([t,d]) => {
+                      const i = STEPS.findIndex(s => s[0] === t);
+                      return (
+                        <div key={t} className="method-step reveal" style={{transitionDelay:(i*.08)+"s"}}>
+                          <div className="method-node">
+                            <div className="method-node-inner">{i+1}</div>
+                          </div>
+                          <div className="method-step-body">
+                            <h4>{t}</h4>
+                            <p>{d}</p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </React.Fragment>
                 ))}
               </div>
             </div>
@@ -557,24 +602,24 @@
     const PRODUCTS = [
       { featured:true, tag:"Datos maestros", ico:<I.layers style={{width:24,height:24}}/>, name:"Flag Master Materials®",
         subtitle:"Gobierno y Control de Datos Maestros de Materiales",
-        desc:"Elimina los errores de inventario y las ineficiencias en compras. Implementamos una solución integral para gobernar, normalizar y garantizar la trazabilidad total del catálogo de materiales de tu empresa en SAP.",
+        desc:"Elimine los errores de inventario y las ineficiencias en compras. Implementamos una solución integral para gobernar, normalizar y garantizar la trazabilidad total del catálogo de materiales de su empresa en SAP.",
         pts:[["Reglas de Calidad Automáticas","Establecemos estándares estrictos de catalogación y taxonomía para evitar la creación de códigos duplicados o descripciones ambiguas."],
              ["Flujos de Aprobación Centralizados","Automatizamos los flujos de trabajo (workflows) para que cada alta o modificación de material pase por las validaciones correctas antes de afectar la operación."],
              ["Visibilidad de Extremo a Extremo","Otorgamos un control total a las áreas de abastecimiento y operaciones, asegurando que utilicen información confiable, limpia y auditable."]] },
       { tag:"Seguridad", ico:<I.bolt style={{width:22,height:22}}/>, name:"Acelerador de Gestión de Riesgos SAP",
-        desc:"Toma el control preventivo de tu ERP. Implementamos un acelerador especializado que te permite identificar, priorizar y monitorear vulnerabilidades y riesgos operativos dentro de tu ecosistema SAP de forma ágil y centralizada.",
-        pts:[["Alertas Tempranas","Recibe notificaciones automatizadas ante comportamientos inusuales, accesos no autorizados o desviaciones críticas antes de que afecten la operación."],
-             ["Priorización Inteligente","Clasifica las amenazas y brechas de seguridad según su nivel de impacto financiero u operativo, permitiendo a tu equipo técnico actuar primero en lo más crítico."],
-             ["Visibilidad Ejecutiva","Accede a tableros de control de alto nivel diseñados para directores y comités de auditoría, mostrando el estado de salud y riesgo del negocio en tiempo real."]] },
+        desc:"Tome el control preventivo de su ERP. Implementamos un acelerador especializado que le permite identificar, priorizar y monitorear vulnerabilidades y riesgos operativos dentro de su ecosistema SAP de forma ágil y centralizada.",
+        pts:[["Alertas Tempranas","Reciba notificaciones automatizadas ante comportamientos inusuales, accesos no autorizados o desviaciones críticas antes de que afecten la operación."],
+             ["Priorización Inteligente","Clasifique las amenazas y brechas de seguridad según su nivel de impacto financiero u operativo, permitiendo a su equipo técnico actuar primero en lo más crítico."],
+             ["Visibilidad Ejecutiva","Acceda a tableros de control de alto nivel diseñados para directores y comités de auditoría, mostrando el estado de salud y riesgo del negocio en tiempo real."]] },
       { tag:"Seguridad", ico:<I.shield style={{width:22,height:22}}/>, name:"Flag Security Assistant®", desc:"Herramienta de apoyo para la gestión de roles, autorizaciones, controles y segregación de funciones en SAP." },
-      { tag:"Automatización", ico:<I.cpu style={{width:22,height:22}}/>, name:"RPA sobre procesos SAP", desc:"Automatización de tareas repetitivas sobre procesos SAP para reducir carga operativa, errores manuales y tiempos de ejecución." },
-      { tag:"Conversacional", ico:<I.users style={{width:22,height:22}}/>, name:"Bots conversacionales", desc:"Asistentes para orientar usuarios, resolver dudas frecuentes, apoyar el soporte SAP y facilitar la captura de necesidades." },
+      { tag:"Procesos", ico:<I.cpu style={{width:22,height:22}}/>, name:"Automatización de procesos SAP", desc:"Aceleradores digitales para tareas repetitivas sobre procesos SAP. Se automatizan las reglas y su equipo decide." },
+      { tag:"Asistentes", ico:<I.users style={{width:22,height:22}}/>, name:"Bots conversacionales", desc:"Asistentes para orientar usuarios, resolver dudas frecuentes, apoyar el soporte SAP y facilitar la captura de necesidades." },
       { tag:"Seguridad", ico:<I.shield style={{width:22,height:22}}/>, name:"Diagnóstico Seguridad",
-        desc:"Evaluamos a fondo el ambiente productivo de tu sistema SAP para garantizar un control total de los accesos corporativos. Este análisis se enfoca en tres pilares críticos:",
+        desc:"Evaluamos a fondo el ambiente productivo de su sistema SAP para garantizar un control total de los accesos corporativos. Este análisis se enfoca en tres pilares críticos:",
         pts:[["Estructura de roles y perfiles","Verificación de accesos asignados a los usuarios."],
              ["Segregación de funciones (SoD)","Prevención de conflictos operacionales y riesgos de fraude."],
              ["Control de programas","Revisión de transacciones y ejecuciones configuradas."]],
-        note:"El diagnóstico se ejecuta bajo la matriz estándar de Flag Soluciones, una herramienta especializada que contrasta el estado actual de tu plataforma frente a 221 riesgos críticos de Segregación de Funciones (SoD)." },
+        note:"El diagnóstico se ejecuta bajo la matriz estándar de Flag Soluciones, una herramienta especializada que contrasta el estado actual de su plataforma frente a 221 riesgos críticos de Segregación de Funciones (SoD)." },
     ];
 
     function Products() {
@@ -743,13 +788,14 @@
     }
 
     // ======== CONTACT MODAL ========
-    const SOL_OPTIONS = ["GROW with SAP","RISE with SAP","SAP BTP","Analítica SAP","Seguridad SAP","Soporte funcional","Productos FLAG","Otro"];
+    const SOL_OPTIONS = ["Proyectos y consultoría SAP","GROW with SAP","RISE with SAP","SAP BTP","Analítica SAP","Seguridad SAP","Soporte SAP","Productos FLAG","Otro"];
 
     function ContactModal({ open, onClose, preselect }) {
       const [form, setForm] = useState({nombre:"",empresa:"",cargo:"",correo:"",celular:"",solucion:"",mensaje:""});
       const [errors, setErrors] = useState({});
       const [sent, setSent] = useState(false);
       const [loading, setLoading] = useState(false);
+      const [failed, setFailed] = useState(false);
 
       useEffect(() => {
         if (preselect) setForm(p => ({...p, solucion: preselect}));
@@ -777,16 +823,25 @@
         const errs = validate();
         if (Object.keys(errs).length) { setErrors(errs); return; }
         setLoading(true);
+        setFailed(false);
+        // El webhook debe responder 2xx y permitir CORS; si no, se ofrece el correo.
         fetch(CONTACT_WEBHOOK_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...form, origen: "Landing Flag Soluciones" })
         })
-        .then(() => { setLoading(false); setSent(true); })
-        .catch(() => { setLoading(false); setSent(true); });
+        .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); setSent(true); })
+        .catch(() => setFailed(true))
+        .finally(() => setLoading(false));
       };
 
-      const reset = () => { setSent(false); setErrors({}); setForm({nombre:"",empresa:"",cargo:"",correo:"",celular:"",solucion:"",mensaje:""}); };
+      const mailHref = () => {
+        const body = [["Nombre",form.nombre],["Empresa",form.empresa],["Cargo",form.cargo],["Correo",form.correo],["Celular",form.celular],["Solución de interés",form.solucion],["Mensaje",form.mensaje]]
+          .filter(([,v]) => v.trim()).map(([k,v]) => k + ": " + v).join("\r\n");
+        return "mailto:contacto@flagsoluciones.com?subject=" + encodeURIComponent("Solicitud de asesoría SAP") + "&body=" + encodeURIComponent(body);
+      };
+
+      const reset = () => { setSent(false); setFailed(false); setErrors({}); setForm({nombre:"",empresa:"",cargo:"",correo:"",celular:"",solucion:"",mensaje:""}); };
 
       if (!open) return null;
 
@@ -812,7 +867,7 @@
                 <div className="success-anim">
                   <div className="success-ring"><I.check style={{width:30,height:30}}/></div>
                   <h3>¡Solicitud enviada!</h3>
-                  <p>Gracias por contactarnos. Nuestro equipo revisará tu solicitud y se comunicará contigo próximamente.</p>
+                  <p>Gracias por contactarnos. Nuestro equipo revisará su solicitud y se comunicará con usted próximamente.</p>
                   <div style={{display:"flex",gap:10,flexWrap:"wrap",justifyContent:"center"}}>
                     <button className="btn btn-primary" onClick={reset}>Enviar otra solicitud</button>
                     <button className="btn btn-secondary" onClick={onClose}>Cerrar</button>
@@ -849,6 +904,11 @@
                           onChange={e => set("mensaje",e.target.value)}/>
                       </div>
                     </div>
+                    {failed && (
+                      <div className="form-fail" role="alert">
+                        No pudimos enviar su solicitud. Sus datos siguen aquí: inténtelo de nuevo o <a href={mailHref()}>envíela por correo</a>.
+                      </div>
+                    )}
                     <button type="submit" className={"btn btn-primary " + (loading?"btn-loading":"")}
                       style={{marginTop:18,justifyContent:"center",width:"100%"}} disabled={loading}>
                       {loading ? <span className="btn-spinner"/> : <>Enviar solicitud <I.arrow style={{width:14,height:14}} className="arr"/></>}
@@ -882,13 +942,13 @@
               <div className="wrap">
                 <div className="cta-badge-dark"><span style={{width:7,height:7,borderRadius:99,background:"var(--cyan)",display:"inline-block"}}></span>¿Listo para el siguiente paso?</div>
                 <h2>Hablemos sobre la <em>evolución</em> de su ecosistema SAP</h2>
-                <p className="cta-final-sub">Identifiquemos juntos las oportunidades de mejora, automatización, analítica y seguridad que pueden generar valor real en su organización.</p>
+                <p className="cta-final-sub">Desde la implementación hasta la evolución de su sistema SAP, convertimos tecnología en resultados para su negocio.</p>
                 <div className="cta-buttons">
                   <button className="btn btn-dark cta-pulse" style={{position:"relative"}} onClick={() => setOpen(true)}>
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3l7 19 2-8 8-2z"/></svg>
                     Solicitar asesoría SAP
                   </button>
-                  <a href="#soluciones" className="btn btn-outline-light">Ver soluciones</a>
+                  <a href="#proyectos" className="btn btn-outline-light">Ver proyectos SAP</a>
                 </div>
                 <div className="cta-trust-row">
                   <span><I.star style={{width:14,height:14}}/> SAP Silver Partner</span>
@@ -912,15 +972,15 @@
             <div className="footer-top">
               <div>
                 <img src="assets/flag-logo.png" alt="Flag Soluciones" className="footer-logo"/>
-                <p className="footer-tag">La confianza que da la experiencia. Consultoría SAP, analítica, seguridad y productos propios desde 1995.</p>
+                <p className="footer-tag">La confianza que da la experiencia. Proyectos y consultoría SAP, soporte, seguridad, analítica y productos propios desde 1995.</p>
                 <div className="footer-badges">
                   <span className="f-badge">SAP Silver Partner</span>
                   <span className="f-badge">Desde 1995</span>
                   <span className="f-badge">CO · PY</span>
                 </div>
                 <div className="f-soc">
-                  <a href="#" aria-label="LinkedIn"><I.linkedin style={{width:16,height:16}}/></a>
-                  <a href="#" aria-label="Facebook"><I.fb style={{width:16,height:16}}/></a>
+                  <a href="https://co.linkedin.com/company/flag-soluciones" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><I.linkedin style={{width:16,height:16}}/></a>
+                  <a href="https://www.facebook.com/people/FlagSoluciones/100063155324379/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><I.fb style={{width:16,height:16}}/></a>
                 </div>
               </div>
               <div className="footer-col">
@@ -935,6 +995,7 @@
               <div className="footer-col">
                 <h5>Compañía</h5>
                 <ul>
+                  <li><a href="#proyectos">Proyectos</a></li>
                   <li><a href="#servicios">Servicios</a></li>
                   <li><a href="#productos">Productos</a></li>
                   <li><a href="#clientes">Clientes</a></li>
@@ -995,10 +1056,11 @@
           <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
           <main id="main-content">
             <Hero />
+            <Projects />
+            <Methodology />
             <SilverPartner />
             <Solutions />
             <Services />
-            <Methodology />
             <Products />
             <ClientsV2 />
             <Nosotros />

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261222" />
 </head>
 <body class="careers-page">
   <header class="careers-header">
@@ -74,10 +74,10 @@
           Mensaje
           <textarea name="mensaje" rows="5" placeholder="Cuéntanos brevemente sobre tu experiencia SAP"></textarea>
         </label>
-        <div class="form-message success" id="careers-message" hidden>
-          Gracias por compartir tu perfil. El equipo de FLAG revisará tu información.
+        <div class="form-message success" id="careers-message" role="status" hidden>
+          Abrimos tu correo con los datos listos. Envíalo para que el equipo de FLAG reciba tu perfil. Si no se abrió, escríbenos a contacto@flagsoluciones.com.
         </div>
-        <button class="btn btn-primary" type="submit">Enviar perfil</button>
+        <button class="btn btn-primary" type="submit">Enviar perfil por correo</button>
       </form>
     </div>
   </main>
@@ -87,8 +87,10 @@
     const message = document.getElementById("careers-message");
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      const names = { nombre: "Nombre", correo: "Correo", celular: "Celular", perfil: "Perfil o cargo de interés", linkedin: "LinkedIn", hojaVida: "Hoja de vida", mensaje: "Mensaje" };
+      const body = [...new FormData(form)].filter(([, v]) => v.trim()).map(([k, v]) => `${names[k]}: ${v}`).join("\r\n");
+      window.location.href = "mailto:contacto@flagsoluciones.com?subject=" + encodeURIComponent("Perfil para trabajar en FLAG") + "&body=" + encodeURIComponent(body);
       message.hidden = false;
-      form.reset();
     });
   </script>
 </body>
