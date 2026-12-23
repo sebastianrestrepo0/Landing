@@ -45,7 +45,7 @@ const description = page.match(/name="description" content="([^"]+)"/)[1];
 const org = site + "#empresa";
 const schema = { "@context": "https://schema.org", "@graph": [
   { "@type": ["Organization", "ProfessionalService"], "@id": org, name: "FLAG Soluciones", legalName: "Flag Soluciones S.A.S.", taxID: "811.003.463-2",
-    url: site, logo: site + "assets/flag-logo.png", image: site + "assets/og-flag.png", description, foundingDate: "1995",
+    url: site, logo: site + "assets/flag-logo.png", image: site + "assets/og-flag.png", description, foundingDate: "1996",
     email: "contacto@flagsoluciones.com", telephone: "+57 604 444 6609",
     address: { "@type": "PostalAddress", streetAddress: "Cra. 42 # 3 Sur-81, Torre 1, Piso 15", addressLocality: "Medellín", addressRegion: "Antioquia", addressCountry: "CO" },
     areaServed: ["Colombia", "Paraguay"].map(name => ({ "@type": "Country", name })),

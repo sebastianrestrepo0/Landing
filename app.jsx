@@ -6,9 +6,9 @@ const DATA_POLICY = "https://flagsoluciones.com/wp-content/uploads/2016/11/AUTOR
 
 // Medición: analytics.js solo envía algo si la persona aceptó las cookies.
 const track = (evento, datos) => window.flagTrack && window.flagTrack(evento, datos);
-const openContact = (boton, sol) => {
-  track("cta_click", { boton, opcion: sol || "" });
-  window.openContactModal && window.openContactModal(boton, sol);
+const openContact = (boton, sol, producto) => {
+  track("cta_click", { boton, opcion: producto || sol || "" });
+  window.openContactModal && window.openContactModal(boton, sol, producto && "Me interesa " + producto + ".");
 };
 
 // ======== ICONS ========
@@ -69,7 +69,7 @@ function BackToTop() {
 function useIntent(set) {
   const t = useRef(0);
   const leave = () => clearTimeout(t.current);
-  return [v => { leave(); t.current = setTimeout(() => set(v), 120); }, leave];
+  return [(v, ms = 120) => { leave(); t.current = setTimeout(() => set(v), ms); }, leave];
 }
 
 // Ventanas: el foco entra, no se sale con Tab y vuelve a quien la abrió.
@@ -178,8 +178,7 @@ function Hero() {
               <a href="#proyectos" className="btn btn-secondary">Ver proyectos SAP</a>
             </div>
             <div className="hero-trust">
-              <span className="trust-chip"><I.star style={{width:14,height:14}}/> Más de 30 años de experiencia</span>
-              <span className="trust-chip"><I.map style={{width:14,height:14}}/> Colombia y Paraguay</span>
+              <span className="trust-chip"><I.star style={{width:14,height:14}}/> 30 años de experiencia</span>
               <span className="trust-chip"><I.clock style={{width:14,height:14}}/> Proyectos · Migraciones · Soporte</span>
             </div>
           </div>
@@ -217,7 +216,7 @@ function Hero() {
                 </div>
               </div>
               <div className="hv-stats">
-                <div className="hv-stat"><div className="hv-stat-v">RISE</div><div className="hv-stat-l">Transformación cloud</div></div>
+                <div className="hv-stat"><div className="hv-stat-v">RISE</div><div className="hv-stat-l">Ruta a la nube</div></div>
                 <div className="hv-stat"><div className="hv-stat-v">GROW</div><div className="hv-stat-l">S/4HANA Cloud</div></div>
                 <div className="hv-stat"><div className="hv-stat-v">BTP</div><div className="hv-stat-l">Integración</div></div>
                 <div className="hv-stat"><div className="hv-stat-v">SAC</div><div className="hv-stat-l">Analítica</div></div>
@@ -259,7 +258,7 @@ function Hero() {
             <div className="hv-strip">
               <div className="hv-strip-grid">
                 <div className="hv-sitem">
-                  <div className="hv-sval">30<span>+</span></div>
+                  <div className="hv-sval"><span>30</span></div>
                   <div className="hv-slbl">Años de experiencia</div>
                 </div>
                 <div className="hv-sitem">
@@ -338,7 +337,7 @@ function Projects() {
 // ======== SILVER PARTNER ========
 function SilverPartner() {
   return (
-    <section className="silver">
+    <section id="partner" className="silver">
       <div className="wrap">
         <div className="silver-inner reveal">
           <div className="silver-badge">
@@ -610,7 +609,7 @@ const STEPS = PHASES.flatMap(p => p.steps);
 
 function Methodology() {
   return (
-    <section className="section method">
+    <section id="metodo" className="section method">
       <div className="wrap">
         <div className="reveal" style={{textAlign:"center",maxWidth:640,margin:"0 auto 0"}}>
           <div className="eyebrow"><span className="eyebrow-dot"></span>Cómo llevamos un proyecto</div>
@@ -672,39 +671,144 @@ const PRODUCTS = [
     note:"El diagnóstico se ejecuta bajo la matriz estándar de Flag Soluciones, una herramienta especializada que contrasta el estado actual de su plataforma frente a 221 riesgos críticos de Segregación de Funciones (SoD)." },
 ];
 
+// Una escena por producto: lo muestra trabajando con un ejemplo. --t es el momento (ms) en que entra cada pieza y
+// data-p la une con el beneficio número p, que la resalta al pasar el mouse. El texto ya lo dice todo, por eso es decorativa.
+const at = (t, k) => ({ "--t": t, ...(k && { "--k": k }) });
+const SCENES = [
+  <div className="sc-merge">
+    <div className="sc-raw">
+      {["Tornillo hex. 1/2","TORNILLO HEXAG 1/2 PULG","Torn. hexagonal 1/2 in"].map((n,i) => <div key={n} className="sc-card sa" style={at(i*140,"scLeft")}>{n}</div>)}
+    </div>
+    <svg className="sc-join" viewBox="0 0 60 180" preserveAspectRatio="none">
+      {["M0 30C40 30 20 90 60 90","M0 90H60","M0 150C40 150 20 90 60 90"].map(d => <path key={d} d={d} pathLength="1" className="sa" style={at(620,"scDraw")}/>)}
+    </svg>
+    <div className="sc-card sc-master sa" style={at(980)}>
+      <small>Registro único</small>
+      <b data-p="1">Tornillo hexagonal 1/2"</b>
+      <span className="sc-pill ok sa" data-p="2" style={at(1350,"scPop")}><I.check/>Aprobado</span>
+      <div className="sc-uses" data-p="3">{["Compras","Inventario","Producción"].map((n,i) => <span key={n} className="sa" style={at(1600+i*110)}>{n}</span>)}</div>
+    </div>
+  </div>,
+  <div className="sc-risk">
+    <div className="sc-card sc-alert sa" data-p="1" style={at(0,"scDown")}><I.bolt/><span><b>Alerta temprana</b>Comportamiento inusual detectado</span></div>
+    <div className="sc-card sc-rank" data-p="2">
+      {[["Acceso no autorizado","Crítico",100,2],["Desviación en un proceso","Alto",72,-1],["Permiso sin uso","Medio",44,-1]].map(([n,l,w,d],i) => (
+        <div key={n} className={"sc-row sa l"+i} style={{...at(900,"scRank"),"--from":d}}><span>{n}</span><em>{l}</em><i style={{"--w":w/100}}></i></div>
+      ))}
+    </div>
+    <div className="sc-card sc-exec sa" data-p="3" style={at(1600)}><I.chart/><span><b>Vista ejecutiva</b>Primero, lo que más afecta al negocio</span></div>
+  </div>,
+  <div className="sc-sod">
+    <div className="sc-card sc-user"><I.users/><b data-p="1">Analista de compras</b><span className="sc-pill" data-p="2">Crear proveedor</span></div>
+    <div className="sc-card sc-user"><I.users/><b data-p="1">Jefe de tesorería</b><span className="sc-pill sa" data-p="2" style={at(800,"scMove")}>Aprobar pago</span></div>
+    <div className="sc-card sc-verdict" data-p="3">
+      <span className="sa" style={at(0,"scOut")}><I.bolt/>Una persona crea y paga: conflicto</span>
+      <span className="sa" data-p="4" style={at(1500)}><I.shield/>Funciones separadas</span>
+    </div>
+  </div>,
+  <div className="sc-card sc-flow">
+    <i className="sa" style={at(200,"scGrow")}></i>
+    {[["Solicitud","Un pedido de compra"],["Reglas","Monto, proveedor y centro validados"],["Su equipo decide","Aprobación con un clic"],["SAP","Pedido registrado"]].map(([n,d],i) => (
+      <div key={n}><span className="sc-dot sa" style={at(200+i*480,"scDot")}><I.check/></span><span className="sa" style={at(260+i*480)}><b>{n}</b>{d}</span></div>
+    ))}
+  </div>,
+  <div className="sc-chat">
+    <p className="me sa" data-p="1" style={at(0)}>¿Cómo creo una solicitud de pedido?</p>
+    <p className="sa" data-p="2" style={at(1000)}>Use la transacción ME51N e indique material y cantidad.</p>
+    <p className="me sa" data-p="4" style={at(1700)}>Me sale un error de autorización.</p>
+    <p className="sa" data-p="3" style={at(2600)}>Paso su caso al equipo de soporte SAP con el detalle.</p>
+    <span className="sc-type sa" style={at(350,"scType")}><i></i><i></i><i></i></span>
+  </div>,
+  // 17 × 13 = 221 puntos: uno por cada riesgo de la matriz.
+  <div className="sc-scan">
+    <div className="sc-count"><b>221</b>riesgos críticos de segregación de funciones en la matriz</div>
+    <div className="sc-dots">
+      <i></i><i className="sa" style={at(200,"scScan")}></i>
+      {[[3,2],[6,9],[9,5],[12,10],[14,3]].map(([x,y]) => <span key={x} className="sa" style={{...at(200+x*90,"scPop"),"--x":x,"--y":y}}></span>)}
+    </div>
+    <div className="sc-key"><span data-p="1">Riesgo contrastado</span><span data-p="2">Conflicto por resolver</span></div>
+  </div>,
+];
+
 function Products() {
-  const [active, setActive] = useState(0);
-  const [enter, leave] = useIntent(setActive);
-  const pick = (i, el) => { leave(); setActive(i); requestAnimationFrame(() => el.scrollIntoView({block:"nearest"})); };
+  const [{ active, dir, open, moved }, setView] = useState({ active: 0, dir: 1, open: true, moved: false });
+  const root = useRef(null);
+  const show = (i, open = true) => setView(p => p.active === i && p.open === open ? p : { active: i, dir: i < p.active ? -1 : 1, open, moved: true });
+  const [enter, leave] = useIntent(show);
+  const [play, setPlay] = useState(false);
+  useEffect(() => { // la primera escena espera a que el escenario esté a la vista
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setPlay(true); io.disconnect(); } }, { rootMargin: "0px 0px -35% 0px" });
+    io.observe(root.current);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => { // cuenta como interés si se queda dos segundos en el producto, venga del mouse, del teclado o del toque
+    if (!moved || !open) return;
+    const t = setTimeout(() => track("select_product", { producto: PRODUCTS[active].name }), 2000);
+    return () => clearTimeout(t);
+  }, [active, open, moved]);
+  const tilt = e => {
+    if (e.pointerType !== "mouse") return;
+    const b = root.current.getBoundingClientRect();
+    root.current.style.setProperty("--px", ((e.clientX - b.left) / b.width - .5).toFixed(3));
+    root.current.style.setProperty("--py", ((e.clientY - b.top) / b.height - .5).toFixed(3));
+  };
+  const items = () => root.current.querySelectorAll(".prod-item");
+  const pick = i => {
+    leave();
+    const narrow = window.matchMedia("(max-width:860px)").matches;
+    show(i, !(narrow && i === active && open));
+    requestAnimationFrame(() => items()[i].scrollIntoView({block:"nearest"}));
+  };
+  // Si el mouse va hacia el detalle, pasar sobre otro producto no lo cambia enseguida.
+  const hover = (i, e) => enter(i, e.movementY > Math.abs(e.movementX) ? 400 : 140);
+  const keys = (i, e) => {
+    const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: PRODUCTS.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const n = (to + PRODUCTS.length) % PRODUCTS.length;
+    items()[n].focus();
+    show(n);
+  };
+  const next = n => { pick(n); requestAnimationFrame(() => root.current.querySelector("#prod-" + n + " .prod-next").focus({preventScroll:true})); };
   return (
     <section id="productos" className="section acc">
       <div className="wrap">
         <div className="reveal" style={{textAlign:"center",maxWidth:680,margin:"0 auto"}}>
           <div className="eyebrow"><span className="eyebrow-dot"></span>Productos FLAG</div>
-          <h2 style={{fontSize:"clamp(26px,3vw,40px)",marginTop:16,color:"var(--navy)"}}>Productos FLAG para optimizar procesos SAP</h2>
-          <p style={{fontSize:16,color:"var(--slate)",marginTop:12,lineHeight:1.55}}>Herramientas y capacidades desarrolladas a partir de nuestra experiencia para mejorar gobierno, seguridad, automatización y eficiencia operativa.</p>
+          <h2 style={{fontSize:"clamp(26px,3vw,40px)",marginTop:16}}>Productos FLAG para optimizar procesos SAP</h2>
+          <p style={{fontSize:16,marginTop:12,lineHeight:1.55}}>Herramientas y capacidades desarrolladas a partir de nuestra experiencia para mejorar gobierno, seguridad, automatización y eficiencia operativa.</p>
         </div>
-        <div className="prod reveal">
-          {PRODUCTS.map((p,i) => (
+        <div ref={root} className={"prod " + (play ? "play " : "") + (moved ? "go " : "") + (open ? "" : "shut")} style={{"--i":active,"--d":dir}} onPointerMove={tilt}>
+          {PRODUCTS.map((p,i) => { const n = (i+1) % PRODUCTS.length; return (
             <React.Fragment key={p.name}>
               <button type="button" className={"prod-item " + (active===i?"on":"")}
-                aria-expanded={active===i} aria-controls={"prod-"+i}
-                onMouseEnter={() => enter(i)} onMouseLeave={leave} onClick={e => pick(i, e.currentTarget)}>
-                <span className="prod-ico">{p.ico}</span>
+                aria-expanded={active===i && open} aria-controls={"prod-"+i}
+                onMouseEnter={e => hover(i, e)} onMouseLeave={leave} onClick={() => pick(i)} onKeyDown={e => keys(i, e)}>
+                <span className={"prod-ico m"+i}>{p.ico}</span>
                 <span><b>{p.name}</b><small>{p.tag}</small></span>
+                <I.chevronDown className="prod-go"/>
               </button>
-              <div id={"prod-"+i} className={"prod-panel " + (active===i?"on":"")}>
-                <h3>{p.name}</h3>
-                {p.subtitle && <p className="prod-sub">{p.subtitle}</p>}
-                <p className="prod-desc">{p.desc}</p>
-                <ul className={p.pts[0][1] ? "" : "rows"}>{p.pts.map(([t,d]) => <li key={t}><I.check/><span><b>{t}</b>{d}</span></li>)}</ul>
+              <div id={"prod-"+i} className={"prod-panel " + (p.desc.endsWith(":") ? "brief " : "") + (active===i?"on":"")}>
+                <div className="prod-copy">
+                  <h3>{p.name}</h3>
+                  {p.subtitle && <p className="prod-sub">{p.subtitle}</p>}
+                  <p className="prod-desc">{p.desc}</p>
+                </div>
+                <div className="scene" aria-hidden="true">{SCENES[i]}<small className="sc-note">Ejemplo ilustrativo</small></div>
+                <ul className={"prod-pts " + (p.pts[0][1] ? "" : "solo")}>{p.pts.map(([t,d]) => <li key={t}><I.check/><span><b>{t}</b>{d}</span></li>)}</ul>
                 {p.note && <p className="prod-note">{p.note}</p>}
-                <button type="button" className="btn prod-cta" onClick={() => openContact("productos","Productos FLAG")}>
-                  Solicitar información <I.arrow style={{width:14,height:14}} className="arr"/>
-                </button>
+                <div className="prod-foot">
+                  <button type="button" className="btn prod-cta" onClick={() => openContact("productos","Productos FLAG",p.name)}>
+                    Solicitar información <I.arrow className="arr"/>
+                  </button>
+                  <button type="button" className="prod-next" onClick={() => next(n)}>
+                    <span><small>Siguiente</small><b>{PRODUCTS[n].name}</b></span><I.chevronDown/>
+                  </button>
+                </div>
               </div>
             </React.Fragment>
-          ))}
+          ); })}
+          <span className="prod-tab" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -721,7 +825,25 @@ const CLIENTS_ALL = [
   ["Comfama","comfama"], ["Imusa","imusa"], ["Crystal","crystal"], ["Berry","berry"],
 ];
 
+// La fila se repite para que el recorrido no tenga corte; la copia no se lee dos veces.
+const ClientRow = ({ list, back }) => (
+  <div className={"cl-row " + (back ? "back" : "")}>
+    {[false,true].map(copy => (
+      <ul key={copy} aria-hidden={copy || undefined}>
+        {list.map(([n,f]) => (
+          <li key={f} className="cl-card">
+            <img src={"assets/client-"+f+".png"} alt="" width="304" height="144" loading="lazy"/>
+            <span>{n}</span>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+);
+
 function ClientsV2() {
+  const [still, setStill] = useState(false);
+  const half = CLIENTS_ALL.length / 2;
   return (
     <section id="clientes" className="clients-v2">
       <div className="wrap">
@@ -730,10 +852,17 @@ function ClientsV2() {
           <h2>Empresas que han confiado en FLAG</h2>
           <p>Organizaciones de diferentes sectores que confían en nuestro acompañamiento para operar, soportar y evolucionar sus soluciones SAP.</p>
         </div>
-        <ul className="cl-wall reveal">
-          {CLIENTS_ALL.map(([n,f]) => <li key={f}><img src={"assets/client-"+f+".png"} alt={n} width="152" height="72" loading="lazy"/></li>)}
-        </ul>
       </div>
+      <div className="reveal">
+        <div className={"cl-rows " + (still ? "still" : "")}>
+          <ClientRow list={CLIENTS_ALL.slice(0, half)}/>
+          <ClientRow list={CLIENTS_ALL.slice(half)} back/>
+        </div>
+      </div>
+      <button type="button" className="cl-pause" onClick={() => setStill(!still)}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={still ? "M7 4v16l13-8z" : "M6 4h4v16H6zM14 4h4v16h-4z"}/></svg>
+        {still ? "Reanudar movimiento" : "Pausar movimiento"}
+      </button>
     </section>
   );
 }
@@ -746,15 +875,15 @@ function Nosotros() {
         <div className="about-wrap">
           <div className="reveal">
             <div className="eyebrow"><span className="eyebrow-dot"></span>Trayectoria</div>
-            <h2 style={{fontSize:"clamp(26px,3vw,40px)",marginTop:16,marginBottom:18,color:"var(--navy)"}}>Más de 30 años acompañando la evolución SAP de las empresas</h2>
-            <p style={{fontSize:16,color:"var(--slate)",lineHeight:1.65,marginBottom:16}}>Desde 1995, FLAG Soluciones acompaña a organizaciones de diferentes sectores en la implementación, soporte y evolución de soluciones SAP.</p>
+            <h2 style={{fontSize:"clamp(26px,3vw,40px)",marginTop:16,marginBottom:18,color:"var(--navy)"}}>30 años acompañando la evolución SAP de las empresas</h2>
+            <p style={{fontSize:16,color:"var(--slate)",lineHeight:1.65,marginBottom:16}}>Desde 1996, FLAG Soluciones acompaña a organizaciones de diferentes sectores en la implementación, soporte y evolución de soluciones SAP.</p>
             <p style={{fontSize:16,color:"var(--slate)",lineHeight:1.65,marginBottom:28}}>Nuestra trayectoria nos permite combinar conocimiento funcional, experiencia técnica y cercanía consultiva para entregar soluciones confiables y sostenibles.</p>
             <button className="btn btn-primary" onClick={() => openContact("nosotros")}>
               Hablar con un consultor <I.arrow style={{width:14,height:14}} className="arr"/>
             </button>
           </div>
           <div className="about-stats reveal" style={{transitionDelay:".1s"}}>
-            {[["1995","Año de fundación"],["30+","Años de experiencia SAP"],["2 países","Colombia y Paraguay"],["Multisector","Manufactura, energía, alimentos y más"]].map(([v,l]) => (
+            {[["1996","Año de fundación"],["30 años","De experiencia SAP"],["2 países","Colombia y Paraguay"],["Multisector","Manufactura, energía, alimentos y más"]].map(([v,l]) => (
               <div key={l} className="astat"><div className="astat-val">{v}</div><div className="astat-lbl">{l}</div></div>
             ))}
           </div>
@@ -780,6 +909,8 @@ function useContactForm() {
   const [status, setStatus] = useState("idle"); // idle | loading | sent | failed
   const boton = useRef("formulario"), started = useRef(false);
 
+  const note = useRef("");
+  const suggest = m => { const old = note.current; note.current = m; setForm(p => !p.mensaje || p.mensaje === old ? {...p, mensaje: m} : p); }; // nunca pisa lo que la persona escribió
   const set = (k,v) => { setForm(p => ({...p,[k]:v})); if (errors[k]) setErrors(p => ({...p,[k]:""})); };
   const check = k => { if (REQUIRED[k] && form[k].trim()) setErrors(p => ({...p,[k]:REQUIRED[k](form[k])})); };
   const start = () => { if (!started.current) { started.current = true; track("form_start", { boton: boton.current }); } };
@@ -817,7 +948,7 @@ function useContactForm() {
   };
 
   const reset = () => { setStatus("idle"); setErrors({}); setForm(EMPTY_FORM); };
-  return { form, errors, status, boton, set, check, start, submit, mailHref, reset };
+  return { form, errors, status, boton, set, suggest, check, start, submit, mailHref, reset };
 }
 
 function ContactForm({ f, id, active, onClose }) {
@@ -922,7 +1053,7 @@ const DirectContact = () => (
 // build.mjs también las publica como datos estructurados: el texto visible y el de Google son el mismo.
 const FAQS = [
   ["¿Qué hace FLAG Soluciones?",
-   "FLAG Soluciones es una empresa de consultoría SAP con sede en Medellín, Colombia, y SAP Silver Partner. Desde 1995 acompaña a empresas en la implementación, el soporte, la seguridad y la evolución de sus sistemas SAP. Atiende en Colombia y Paraguay."],
+   "FLAG Soluciones es una empresa de consultoría SAP con sede en Medellín, Colombia, y SAP Silver Partner. Desde 1996 acompaña a empresas en la implementación, el soporte, la seguridad y la evolución de sus sistemas SAP. Atiende en Colombia y Paraguay."],
   ["¿Qué tipos de proyectos SAP ofrece FLAG?",
    "Cinco: implementaciones, migraciones, upgrade, rollout y optimizaciones. Una implementación pone SAP en marcha por primera vez. Una migración lleva su sistema actual a SAP S/4HANA. Un upgrade actualiza la versión. Un rollout extiende el modelo a nuevas sedes, sociedades o países. Una optimización ajusta lo que ya tiene."],
   ["¿Hasta cuándo da SAP mantenimiento a SAP ECC?",
@@ -963,11 +1094,11 @@ function Faq() {
 function CtaAndContact() {
   const [open, setOpen] = useState(false);
   const f = useContactForm();
-  const setSol = useRef(null);
-  setSol.current = f.set;
+  const now = useRef(null);
+  now.current = f;
 
   useEffect(() => {
-    window.openContactModal = (boton, sol) => { f.boton.current = boton; if (sol) setSol.current("solucion", sol); setOpen(true); };
+    window.openContactModal = (boton, sol, nota) => { f.boton.current = boton; if (sol) now.current.set("solucion", sol); if (nota) now.current.suggest(nota); setOpen(true); };
     return () => { delete window.openContactModal; };
   }, []);
 
@@ -1027,10 +1158,10 @@ function Footer() {
         <div className="footer-top">
           <div>
             <img src="assets/flag-logo.png" alt="Flag Soluciones" className="footer-logo"/>
-            <p className="footer-tag">La confianza que da la experiencia. Proyectos y consultoría SAP, soporte, seguridad, analítica y productos propios desde 1995.</p>
+            <p className="footer-tag">La confianza que da la experiencia. Proyectos y consultoría SAP, soporte, seguridad, analítica y productos propios desde 1996.</p>
             <div className="footer-badges">
               <span className="f-badge">SAP Silver Partner</span>
-              <span className="f-badge">Desde 1995</span>
+              <span className="f-badge">Desde 1996</span>
               <span className="f-badge">CO · PY</span>
             </div>
             <div className="f-soc">

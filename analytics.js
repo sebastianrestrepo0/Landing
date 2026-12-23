@@ -63,7 +63,7 @@
       box.setAttribute("aria-label", "Aviso de cookies");
       box.innerHTML = `
         <p><strong>¿Nos permite medir el uso del sitio?</strong> Con su permiso usamos cookies de Google Analytics para saber qué secciones sirven y mejorarlas.</p>
-        <details><summary>Qué se guarda</summary><p>Las cookies <b>_ga</b> y <b>_ga_…</b>, por un máximo de dos años: páginas vistas, botones usados, tipo de dispositivo y ciudad aproximada. No enviamos a Google lo que escriba en los formularios ni usamos cookies de publicidad. Puede cambiar de opinión en «Preferencias de cookies», al final de la página.</p></details>
+        <details><summary>Qué se guarda</summary><p>Las cookies <b>_ga</b> y <b>_ga_…</b>, por un máximo de dos años: páginas vistas, tiempo en cada sección, botones usados, tipo de dispositivo y ciudad aproximada. No enviamos a Google lo que escriba en los formularios ni usamos cookies de publicidad. Puede cambiar de opinión en «Preferencias de cookies», al final de la página.</p></details>
         <div class="ck-btns"><button type="button" class="btn btn-secondary" data-ck="no">Rechazar</button><button type="button" class="btn btn-secondary" data-ck="si">Aceptar</button></div>`;
       box.addEventListener("click", e => { const b = e.target.closest("[data-ck]"); if (b) decide(b.dataset.ck); });
       document.body.append(box);
@@ -92,5 +92,22 @@
     io.unobserve(e.target);
     flagTrack("section_view", { seccion: e.target.id });
   }), { rootMargin: "-50% 0px" });
-  document.querySelectorAll("section[id]").forEach(s => io.observe(s));
+
+  // Cuánto se queda en cada sección: cuenta la que cruza la mitad de la pantalla, solo con la pestaña a la vista.
+  // Desde 2 s (menos es ir de paso) y hasta 180 s por parada (más suele ser una pantalla abandonada).
+  let here = "", since = 0;
+  function stay(id) {
+    const s = Math.min(180, Math.round((performance.now() - since) / 1000));
+    if (here && s >= 2) flagTrack("section_time", { seccion: here, segundos: s });
+    here = id;
+    since = performance.now();
+  }
+  let mid = "";
+  const time = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) mid = e.target.id; else if (mid === e.target.id) mid = ""; });
+    if (mid !== here && !document.hidden) stay(mid);
+  }, { rootMargin: "-50% 0px" });
+  document.addEventListener("visibilitychange", () => stay(document.hidden ? "" : mid));
+
+  document.querySelectorAll("section[id]").forEach(s => { io.observe(s); time.observe(s); });
 })();

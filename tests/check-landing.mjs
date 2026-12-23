@@ -179,10 +179,11 @@ for (const cssToken of [
   ".hv-float",
   ".modal-overlay",
   ".modal-box",
-  ".cl-wall",
+  ".cl-row",
   ".testi-card",
   ".cta-final",
   ".prod-panel",
+  ".scene",
   ".hero-visual",
 ]) {
   assertIncludes(styles, cssToken, `CSS token ${cssToken}`);
