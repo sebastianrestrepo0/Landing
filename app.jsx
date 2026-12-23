@@ -23,6 +23,17 @@ const I = {
   cloud:    p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 0 1 0 9Z"/></svg>,
   users:    p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
   layers:   p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="m12 2 10 6.5-10 6.5L2 8.5z"/><path d="m2 14.5 10 6.5 10-6.5"/><path d="m2 11.5 10 6.5 10-6.5"/></svg>,
+  pen:      p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>,
+  rocket:   p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>,
+  flag:     p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M5 22V4M5 4c4-3 9 3 14 0v11c-5 3-10-3-14 0"/></svg>,
+  server:   p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01M10 7h4M10 17h4"/></svg>,
+  cube:     p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 22V12"/></svg>,
+  swap:     p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg>,
+  test:     p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></svg>,
+  data:     p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>,
+  flow:     p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/></svg>,
+  link:     p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>,
+  replay:   p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></svg>,
   grow:     p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M12 22V12"/><path d="M5 12a7 7 0 0 1 7-7 7 7 0 0 1 7 7"/><path d="m9 9 3-3 3 3"/></svg>,
   bolt:     p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>,
   cpu:      p => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>,
@@ -70,6 +81,30 @@ function useIntent(set) {
   const t = useRef(0);
   const leave = () => clearTimeout(t.current);
   return [(v, ms = 120) => { leave(); t.current = setTimeout(() => set(v), ms); }, leave];
+}
+
+// Un recorrido corre una sola vez, al verse. Después manda la persona. Sin movimiento o sin JavaScript se ve terminado.
+const quiet = () => window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+function useTour(last, ms, ref) {
+  const [at, setAt] = useState(last);
+  const t = useRef(0);
+  const stop = () => clearInterval(t.current);
+  const go = i => { stop(); setAt(i); };
+  const play = () => {
+    stop();
+    if (quiet()) return setAt(last);
+    let n = 0;
+    setAt(0);
+    t.current = setInterval(() => { setAt(++n); if (n === last) stop(); }, ms);
+  };
+  useEffect(() => {
+    if (quiet()) return;
+    setAt(-1);
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); t.current = setTimeout(play, 500); } }, { threshold: .6 });
+    io.observe(ref.current);
+    return () => { io.disconnect(); stop(); };
+  }, []);
+  return [at, go, play];
 }
 
 // Ventanas: el foco entra, no se sale con Tab y vuelve a quien la abrió.
@@ -159,7 +194,76 @@ function MobileMenu({ open, onClose }) {
 }
 
 // ======== HERO ========
-const BAR_HEIGHTS = [55, 70, 48, 88, 75, 60, 40];
+// El tablero del inicio usa lo que ya dice Soluciones. La altura solo dibuja la subida: no es una cifra.
+const HERO_TILES = { grow:["GROW","S/4HANA"], rise:["RISE","A la nube"], btp:["BTP","Integración"], ana:["SAC","Analítica"] };
+const HERO_UP = [32, 46, 60, 74, 88];
+const HERO_LINE = "M0,73 C5,73 4,68 10,68 " + HERO_UP.slice(1).map((h,i) => `C${20+i*20},${100-HERO_UP[i]} ${20+i*20},${100-h} ${30+i*20},${100-h}`).join(" ") + " C95,12 95,7 100,7";
+const HERO_LINKS = [
+  ["proyectos", "blue",   <I.bolt/>,   "Proyectos SAP",     "Con un solo equipo"],
+  ["servicios", "green",  <I.check/>,  "Soporte SAP",       "Niveles I y II"],
+  ["productos", "orange", <I.shield/>, "Productos FLAG",    "Seguridad y datos"],
+  ["clientes",  "cyan",   <I.users/>,  "Clientes", "De varios sectores"],
+];
+
+function EcoPanel() {
+  const [sol, setSol] = useState(0);
+  const root = useRef(null), bars = useRef(null);
+  const [step, see, play] = useTour(4, 560, root);
+  const choose = i => { if (i !== sol) { setSol(i); play(); } };
+  const [enter, leave] = useIntent(choose);
+  const keys = e => {
+    const d = { ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const i = (now + d + 5) % 5;
+    see(i);
+    bars.current.children[i].focus();
+  };
+  const light = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", e.clientX - r.left + "px");
+    e.currentTarget.style.setProperty("--my", e.clientY - r.top + "px");
+  };
+  const s = ACC_DATA[sol], now = Math.max(step, 0);
+  return (
+    <div className="hv-main" ref={root} onPointerMove={light}>
+      <div className="hv-head">
+        <div className="hv-icon" key={s.id}>{s.ico}</div>
+        <div className="hv-name">
+          <div className="hv-title">{s.label}</div>
+          <div className="hv-sub">Lo que implementamos</div>
+        </div>
+        <a href="#soluciones" className="hv-more" aria-label={"Ver " + s.label} onClick={() => { track("cta_click", { boton:"inicio-tablero", opcion:s.label }); window.dispatchEvent(new CustomEvent("flag-solucion", { detail:s.id })); }}>
+          <span>Ver<em> solución</em></span> <I.arrow className="arr"/>
+        </a>
+      </div>
+      <div className="hv-chart" style={{"--x":step < 0 ? 0 : step === 4 ? 100 : 10 + step*20,"--dx":10 + now*20,"--dy":100 - HERO_UP[now]}}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={HERO_LINE}/></svg>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="hv-line">
+          <defs><linearGradient id="hvArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#74D1EA" stopOpacity=".34"/><stop offset="1" stopColor="#74D1EA" stopOpacity="0"/></linearGradient></defs>
+          <path d={HERO_LINE + " L100,100 L0,100 Z"} className="hv-area"/><path d={HERO_LINE}/>
+        </svg>
+        <div className="hv-bars" ref={bars} role="group" aria-label={"Qué incluye " + s.label} onKeyDown={keys}>
+          {s.impl.map((t,i) => (
+            <button type="button" key={i} className={i < step ? "done" : i === step ? "on" : ""} aria-label={(i+1) + " de 5: " + t} aria-pressed={i === now} tabIndex={i === now ? 0 : -1}
+              onMouseEnter={() => see(i)} onClick={() => see(i)}><i style={{height:HERO_UP[i] + "%"}}></i></button>
+          ))}
+        </div>
+        <span className={"hv-dot " + (step < 0 ? "off" : "")} aria-hidden="true"></span>
+      </div>
+      <p className="hv-now"><b>{now+1} de 5</b><span key={s.id + now}>{s.impl[now]}</span></p>
+      <div className="hv-stats" role="group" aria-label="Soluciones SAP" style={{"--i":sol,"--col":sol%2,"--row":sol>>1}}>
+        <span className="hv-pick" aria-hidden="true"></span>
+        {ACC_DATA.map((a,i) => (
+          <button type="button" key={a.id} className="hv-stat" aria-pressed={i === sol} onMouseEnter={() => enter(i)} onMouseLeave={leave}
+            onClick={() => { leave(); track("select_solution", { solucion:a.id }); i === sol ? play() : choose(i); }}>
+            <b>{HERO_TILES[a.id][0]}</b><small>{HERO_TILES[a.id][1]}</small>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function Hero() {
   return (
@@ -184,93 +288,14 @@ function Hero() {
           </div>
 
           <div className="hero-visual reveal" style={{transitionDelay:".15s"}}>
-            <div className="hv-main">
-              <div className="hv-head">
-                <div className="hv-head-l">
-                  <div className="hv-icon">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg>
-                  </div>
-                  <div>
-                    <div className="hv-title">Ecosistema SAP</div>
-                    <div className="hv-sub">FLAG Soluciones · Dashboard</div>
-                  </div>
-                </div>
-                <div className="hv-status">Activo</div>
-              </div>
-              <div className="hv-chart">
-                <svg viewBox="0 0 320 110" preserveAspectRatio="none" className="hv-line-svg">
-                  <defs>
-                    <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#1E22AA"/><stop offset="100%" stopColor="#74D1EA"/></linearGradient>
-                    <linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#74D1EA" stopOpacity=".4"/><stop offset="100%" stopColor="#74D1EA" stopOpacity="0"/></linearGradient>
-                  </defs>
-                  {[20,65,110,155,200,245,290].map(x => <line key={x} x1={x} y1="5" x2={x} y2="100" stroke="rgba(30,34,170,.06)"/>)}
-                  {[20,45,70,95].map(y => <line key={y} x1="10" y1={y} x2="310" y2={y} stroke="rgba(30,34,170,.06)"/>)}
-                  <path d="M10,85 C50,70 70,75 100,55 C130,35 155,42 185,28 C215,14 240,20 270,10 C285,6 300,8 310,5" fill="none" stroke="url(#hg1)" strokeWidth="2.2" strokeLinecap="round"/>
-                  <path d="M10,85 C50,70 70,75 100,55 C130,35 155,42 185,28 C215,14 240,20 270,10 C285,6 300,8 310,5 L310,100 L10,100 Z" fill="url(#hg2)"/>
-                  {[[100,55],[185,28],[270,10]].map(([x,y],i) => (
-                    <circle key={i} cx={x} cy={y} r="4" fill="#fff" stroke="#1E22AA" strokeWidth="2"/>
-                  ))}
-                </svg>
-                <div className="hv-bars">
-                  {BAR_HEIGHTS.map((h,i) => <div key={i} className="hv-bar" style={{height:h+"%"}}></div>)}
-                </div>
-              </div>
-              <div className="hv-stats">
-                <div className="hv-stat"><div className="hv-stat-v">RISE</div><div className="hv-stat-l">Ruta a la nube</div></div>
-                <div className="hv-stat"><div className="hv-stat-v">GROW</div><div className="hv-stat-l">S/4HANA Cloud</div></div>
-                <div className="hv-stat"><div className="hv-stat-v">BTP</div><div className="hv-stat-l">Integración</div></div>
-                <div className="hv-stat"><div className="hv-stat-v">SAC</div><div className="hv-stat-l">Analítica</div></div>
-              </div>
-            </div>
-
-            <div className="hv-float f1">
-              <div className="hv-float-ico blue"><I.bolt style={{width:16,height:16}}/></div>
-              <div>
-                <div className="hv-float-t">Proyectos SAP</div>
-                <div className="hv-float-s">Con un solo equipo</div>
-              </div>
-            </div>
-
-            <div className="hv-float f2">
-              <div className="hv-float-ico green"><I.check style={{width:16,height:16}}/></div>
-              <div>
-                <div className="hv-float-t">Soporte funcional</div>
-                <div className="hv-float-s">Equipo SAP disponible</div>
-              </div>
-            </div>
-
-            <div className="hv-float f3">
-              <div className="hv-float-ico orange"><I.shield style={{width:16,height:16}}/></div>
-              <div>
-                <div className="hv-float-t">Acelerador de Riesgos SAP</div>
-                <div className="hv-float-s">Monitoreo activo</div>
-              </div>
-            </div>
-
-            <div className="hv-float f4">
-              <div className="hv-float-ico cyan"><I.chart style={{width:16,height:16}}/></div>
-              <div>
-                <div className="hv-float-t">SAP Analytics Cloud</div>
-                <div className="hv-float-s">Datos en tiempo real</div>
-              </div>
-            </div>
-
-            <div className="hv-strip">
-              <div className="hv-strip-grid">
-                <div className="hv-sitem">
-                  <div className="hv-sval"><span>30</span></div>
-                  <div className="hv-slbl">Años de experiencia</div>
-                </div>
-                <div className="hv-sitem">
-                  <div className="hv-sval"><span>CO</span>+PY</div>
-                  <div className="hv-slbl">Colombia y Paraguay</div>
-                </div>
-                <div className="hv-sitem">
-                  <div className="hv-sval"><span>SAP</span></div>
-                  <div className="hv-slbl">Silver Partner</div>
-                </div>
-              </div>
-            </div>
+            <EcoPanel/>
+            {HERO_LINKS.map(([id,color,ico,title,text]) => (
+              <a key={id} href={"#"+id} className="hv-float" onClick={() => track("cta_click", { boton:"inicio-tarjeta", opcion:title })}>
+                <span className={"hv-float-ico " + color}>{ico}</span>
+                <span><b>{title}</b><small>{text}</small></span>
+                <I.arrow className="arr"/>
+              </a>
+            ))}
           </div>
         </div>
       </div>
@@ -285,6 +310,72 @@ const PROJECTS = [
   { t:"Optimizaciones", ico:<I.chart/>, d:"Ajustes sobre lo que ya tiene en SAP para aprovecharlo mejor." },
 ];
 
+// Lo que incluye cada etapa sale de la metodología (PHASES).
+const STAGES = [
+  ["Diseño",         <I.pen/>,    0,  42, "Alcance, plan, roles y modelo de negocio.",            [<I.flag/>, <I.users/>, <I.layers/>]],
+  ["Implementación", <I.cpu/>,    30, 50, "Parametrización, pruebas y roles.",                    [<I.cpu/>, <I.test/>, <I.shield/>]],
+  ["Salida en vivo", <I.rocket/>, 70, 30, "Plan de cutover, capacitación y soporte a productivo.", [<I.users/>, <I.clock/>]],
+];
+const MOVES = [
+  ["Su SAP actual", <I.server/>, "Datos, procesos, roles e integraciones de hoy."],
+  ["Pruebas",       <I.test/>,   "Cada pieza se prueba antes del cambio."],
+  ["Cutover",       <I.swap/>,   "El cambio sigue un plan de cutover."],
+  ["SAP S/4HANA",   <I.cube/>,   "Las mismas piezas, ya en el nuevo sistema."],
+];
+const PIECES = [<I.data/>, <I.flow/>, <I.users/>, <I.link/>];
+
+const StageNow = ({ s, text, play }) => (
+  <div className="pv-now">
+    <span className="pv-ico" key={s[0]}>{s[1]}</span>
+    <p key={s[0] + "t"}><b>{s[0]}</b>{text}</p>
+    <button type="button" className="pv-play" onClick={play} aria-label="Repetir el recorrido"><I.replay/></button>
+  </div>
+);
+
+function BuildTour() {
+  const root = useRef(null);
+  const [at, go, play] = useTour(2, 1100, root);
+  const [enter, leave] = useIntent(go);
+  const now = Math.max(at, 0);
+  return (
+    <div className="pv" ref={root}>
+      <div className="pv-stage pv-gantt" role="group" aria-label="Etapas de una implementación" onMouseLeave={leave}>
+        {STAGES.map(([t,ico,x,w,d,tasks],i) => (
+          <button type="button" key={t} className={"pv-row " + (at === i ? "on" : at > i ? "done" : "")} aria-pressed={now === i} aria-label={t + ": " + d}
+            onMouseEnter={() => enter(i)} onClick={() => { leave(); go(i); }}>
+            <span className="pv-ico">{ico}</span><span className="pv-name">{t}</span>
+            <span className="pv-track"><i style={{left:x+"%",width:w+"%"}}>{tasks.map((k,j) => <em key={j}>{k}</em>)}</i></span>
+          </button>
+        ))}
+      </div>
+      <StageNow s={STAGES[now]} text={STAGES[now][4]} play={play}/>
+    </div>
+  );
+}
+
+function MoveTour() {
+  const root = useRef(null);
+  const [at, go, play] = useTour(3, 1100, root);
+  const [enter, leave] = useIntent(go);
+  const now = Math.max(at, 0);
+  return (
+    <div className="pv" ref={root}>
+      <div className={"pv-stage mg at" + now} role="group" aria-label="Recorrido de una migración" onMouseLeave={leave}>
+        <span className="mg-line" aria-hidden="true"><i></i></span>
+        {MOVES.map(([t,ico,d],i) => (
+          <button type="button" key={t} className={(i%3 ? "mg-gate g" : "mg-node n") + i + (now === i ? " on" : now > i ? " done" : "")} aria-pressed={now === i} aria-label={t + ": " + d}
+            onMouseEnter={() => enter(i)} onClick={() => { leave(); go(i); }}>
+            <span>{ico}</span><b>{t}</b>
+          </button>
+        ))}
+        {PIECES.map((p,i) => <span key={i} className="mg-piece" style={{"--i":i,"--px":i%2,"--py":i>>1}} aria-hidden="true">{p}</span>)}
+        <span className="mg-ok" aria-hidden="true"><I.check/></span>
+      </div>
+      <StageNow s={MOVES[now]} text={MOVES[now][2]} play={play}/>
+    </div>
+  );
+}
+
 function Projects() {
   return (
     <section id="proyectos" className="section proj">
@@ -296,22 +387,16 @@ function Projects() {
         </div>
         <div className="proj-main">
           <article className="proj-big reveal">
+            <svg className="proj-iso" viewBox="0 0 64 64" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d="M8 44l24 12 24-12" opacity=".55"/><path d="M8 32l24 12 24-12"/><path d="M32 8l24 12-24 12L8 20z" fill="#74D1EA" stroke="#74D1EA"/></svg>
             <h3>Implementaciones</h3>
             <p>Proyectos SAP nuevos, con metodología por fases y roadmap definido.</p>
-            <div className="pv" aria-hidden="true">
-              {[["Diseño",0,42],["Implementación",30,50],["Salida en vivo",76,24]].map(([t,x,w],i) => (
-                <div key={t} className="pv-row"><span>{t}</span><div className="pv-track"><i style={{left:x+"%",width:w+"%","--i":i}}></i></div></div>
-              ))}
-            </div>
+            <BuildTour/>
           </article>
           <article className="proj-big alt reveal" style={{transitionDelay:".08s"}}>
+            <svg className="proj-iso" viewBox="0 0 64 64" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><rect x="2" y="14" width="36" height="36" rx="10" strokeDasharray="5 5"/><rect x="27" y="14" width="36" height="36" rx="10" fill="#74D1EA" stroke="#74D1EA"/><path d="M11 32h12"/><path d="M35 32h19m-7-7 7 7-7 7" stroke="#071B4D"/></svg>
             <h3>Migraciones</h3>
             <p>El paso de su sistema SAP actual a SAP S/4HANA, con pruebas y plan de cutover.</p>
-            <div className="pv pv-flow" aria-hidden="true">
-              <div className="pv-node">Su SAP<br/>actual</div>
-              <div className="pv-line"><i></i><i></i><i></i><span>Pruebas</span><span>Cutover</span></div>
-              <div className="pv-node on">SAP<br/>S/4HANA</div>
-            </div>
+            <MoveTour/>
           </article>
         </div>
         <div className="proj-more">
@@ -399,6 +484,11 @@ const ACC_DATA = [
 function Solutions() {
   const [active, setActive] = useState("grow");
   const [enter, leave] = useIntent(setActive);
+  useEffect(() => { // el tablero del inicio trae la solución elegida
+    const f = e => setActive(e.detail);
+    window.addEventListener("flag-solucion", f);
+    return () => window.removeEventListener("flag-solucion", f);
+  }, []);
   const narrow = () => window.matchMedia("(max-width:860px)").matches;
   const pick = (id, el) => {
     leave();
