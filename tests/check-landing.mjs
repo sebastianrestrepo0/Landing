@@ -142,9 +142,11 @@ assert.ok(
 assertIncludes(index, "hero-visual", "hero visual column");
 
 // ——— Contact webhook / form ———
-assertIncludes(index, 'const CONTACT_WEBHOOK_URL = "PEGAR_WEBHOOK_AQUI";', "contact webhook constant");
+assertIncludes(index, 'const CONTACT_WEBHOOK_URL = "contacto.php";', "contact webhook constant");
+const inbox = read("contacto.php").match(/const PARA = "([^"]+)"/)[1];
+assertIncludes(index, `mailto:${inbox}`, "form and page use the same inbox");
 assertIncludes(index, "fetch(CONTACT_WEBHOOK_URL", "contact form POST");
-assertIncludes(index, "if (!r.ok) throw", "contact form only succeeds on 2xx");
+assertIncludes(index, "if (r.status !== 204) throw", "contact form only succeeds on 204");
 assertIncludes(index, 'origen: "Landing Flag Soluciones"', "contact payload origin");
 assertIncludes(index, "Gracias por contactarnos. Nuestro equipo revisará su solicitud y se comunicará con usted próximamente.", "success message");
 

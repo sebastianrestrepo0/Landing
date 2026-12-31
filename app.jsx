@@ -1,7 +1,7 @@
 // Fuente de la página. Después de cambiarla: node build.mjs (genera app.js y el HTML de index.html).
 const { useState, useEffect, useRef } = React;
 
-const CONTACT_WEBHOOK_URL = "PEGAR_WEBHOOK_AQUI";
+const CONTACT_WEBHOOK_URL = "contacto.php";
 const DATA_POLICY = "https://flagsoluciones.com/wp-content/uploads/2016/11/AUTORIZACIO%CC%81N-PARA-EL-TRATAMIENTO-DE-DATOS-PERSONALES.pdf";
 
 // Medición: analytics.js solo envía algo si la persona aceptó las cookies.
@@ -1019,14 +1019,14 @@ function useContactForm() {
       return;
     }
     setStatus("loading");
-    // El webhook debe responder 2xx y permitir CORS; si no, se ofrece el correo.
+    // contacto.php responde 204 solo si el correo salió; con cualquier otra respuesta se ofrece el correo.
     fetch(CONTACT_WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...form, boton: boton.current, origen: "Landing Flag Soluciones" })
     })
     .then(r => {
-      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (r.status !== 204) throw new Error("HTTP " + r.status);
       setStatus("sent");
       track("generate_lead", { boton: boton.current, opcion: form.solucion || "Sin elegir" });
     })
